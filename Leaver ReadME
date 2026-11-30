@@ -1,0 +1,86 @@
+{
+    "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#identityGovernance/lifecycleWorkflows/workflows/$entity",
+    "@microsoft.graph.tips": "Use $select to choose only the properties your app needs, as this can lead to performance improvements. For example: GET identityGovernance/lifecycleWorkflows/workflows('<guid>')?$select=deletedDateTime,id",
+    "category": "leaver",
+    "description": "Configure offboarding tasks for employees on their last day of work",
+    "displayName": "Offboard an employee",
+    "isEnabled": true,
+    "isSchedulingEnabled": true,
+    "lastModifiedDateTime": "2026-11-30T09:25:33.5300506Z",
+    "targetSubjectType": "user",
+    "createdDateTime": "2026-11-30T09:25:33.5300456Z",
+    "deletedDateTime": null,
+    "id": "47dc16d4-f02f-442d-9cd7-9d1dafa038db",
+    "nextScheduleRunDateTime": "2026-11-30T12:11:30Z",
+    "version": 1,
+    "executionConditions": {
+        "@odata.type": "#microsoft.graph.identityGovernance.triggerAndScopeBasedConditions",
+        "scope": {
+            "@odata.type": "#microsoft.graph.identityGovernance.ruleBasedSubjectSet",
+            "rule": "(department eq 'Sales')"
+        },
+        "trigger": {
+            "@odata.type": "#microsoft.graph.identityGovernance.timeBasedAttributeTriggerV2",
+            "attribute": "employeeLeaveDateTime",
+            "operator": {
+                "@odata.type": "#microsoft.graph.identityGovernance.operatorEqualTo",
+                "eventTiming": "on",
+                "offsetInDays": 0
+            }
+        }
+    },
+    "quarantineDetails": {
+        "quarantinedDateTime": null,
+        "quarantineType": "notQuarantined",
+        "quarantineReason": null
+    },
+    "settings": {
+        "quarantineConfiguration": {
+            "matchMode": "any",
+            "conditions": []
+        }
+    },
+    "lastModifiedBy": {
+        "id": "7be1012f-536d-4b63-8ce5-9e1ba8ac4d9e"
+    },
+    "tasks@odata.context": "https://graph.microsoft.com/v1.0/$metadata#identityGovernance/lifecycleWorkflows/workflows('47dc16d4-f02f-442d-9cd7-9d1dafa038db')/tasks",
+    "tasks": [
+        {
+            "category": "joiner,leaver",
+            "continueOnError": false,
+            "description": "Disable user account in the directory",
+            "displayName": "Disable User Account",
+            "executionSequence": 1,
+            "id": "c916aa2d-a637-4d7e-963b-d2b70e6fb659",
+            "isEnabled": true,
+            "taskDefinitionId": "1dfdfcc7-52fa-4c2e-bf3a-e3919cc12950",
+            "arguments": []
+        },
+        {
+            "category": "leaver",
+            "continueOnError": false,
+            "description": "Remove user from all Microsoft Entra groups memberships",
+            "displayName": "Remove user from all groups",
+            "executionSequence": 2,
+            "id": "fc0ba7ac-0185-4947-9242-0bb1455b9937",
+            "isEnabled": true,
+            "taskDefinitionId": "b3a31406-2a15-4c9a-b25b-a658fa5f07fc",
+            "arguments": []
+        },
+        {
+            "category": "leaver",
+            "continueOnError": false,
+            "description": "Remove user from all Teams memberships",
+            "displayName": "Remove user from all Teams",
+            "executionSequence": 3,
+            "id": "3f30181a-6813-479b-9c39-b9bbf0e98952",
+            "isEnabled": true,
+            "taskDefinitionId": "81f7b200-2816-4b3b-8c5d-dc556f07b024",
+            "arguments": []
+        }
+    ],
+    "administrationScopeTargets": [],
+    "createdBy": {
+        "id": "7be1012f-536d-4b63-8ce5-9e1ba8ac4d9e"
+    }
+}
